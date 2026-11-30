@@ -1,0 +1,154 @@
+
+/* General Page Styling */
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Dashboard Heading */
+h2 {
+    font-weight: bold;
+    color: #263445;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+}
+
+.dashboard-card .card-body {
+    padding: 25px;
+}
+
+.dashboard-card h5 {
+    color: #666;
+    font-size: 16px;
+}
+
+.dashboard-card h2 {
+    color: #0d6efd;
+    margin-top: 10px;
+}
+
+/* Form and Table Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 15px 20px;
+}
+
+.card-header h5 {
+    margin: 0;
+    font-weight: bold;
+}
+
+/* Form Styling */
+.form-label {
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 7px;
+    padding: 9px 18px;
+    font-weight: 500;
+}
+
+/* Table Styling */
+.table {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+.table td {
+    font-size: 14px;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-confirmed {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.status-cancelled {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* Action Buttons */
+.action-btn {
+    margin: 2px;
+    font-size: 12px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    .navbar-brand {
+        font-size: 17px;
+    }
+
+    .dashboard-card .card-body {
+        padding: 18px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+}
