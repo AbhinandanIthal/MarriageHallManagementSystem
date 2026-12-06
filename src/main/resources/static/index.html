@@ -1,277 +1,221 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Marriage Hall Booking Management</title>
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marriage Hall Booking</title>
+    <link rel="icon" href="data:,">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
 </head>
-
 <body>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                Marriage Hall Booking Management
-            </a>
+<header class="navbar navbar-dark app-navbar">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1"><i class="bi bi-balloon-heart-fill me-2"></i>Marriage Hall Booking</span>
+        <button type="button" class="btn btn-light btn-sm" id="btnNewBooking">
+            <i class="bi bi-plus-lg me-1"></i>New Booking
+        </button>
+    </div>
+</header>
+
+<main class="container my-4">
+
+    <!-- Page level alerts (success / error) -->
+    <div id="alertBox" aria-live="polite"></div>
+
+    <!-- Report / filter controls -->
+    <section class="card shadow-sm mb-4" aria-labelledby="reportsHeading">
+        <div class="card-header bg-white">
+            <h2 class="h6 mb-0" id="reportsHeading"><i class="bi bi-funnel me-2"></i>Reports</h2>
         </div>
-    </nav>
+        <div class="card-body">
+            <div class="row g-3 align-items-start">
 
-    <div class="container mt-4">
-
-        <!-- Dashboard Heading -->
-        <h2 class="mb-4">Booking Dashboard</h2>
-
-        <!-- Dashboard Cards -->
-        <div class="row mb-4">
-
-            <div class="col-md-4">
-                <div class="card dashboard-card">
-                    <div class="card-body">
-                        <h5>Total Bookings</h5>
-                        <h2 id="totalBookings">0</h2>
+                <div class="col-lg-5">
+                    <label class="form-label fw-semibold" for="repStart">Event date range</label>
+                    <div class="input-group">
+                        <input type="date" class="form-control" id="repStart" aria-label="Start date">
+                        <span class="input-group-text">to</span>
+                        <input type="date" class="form-control" id="repEnd" aria-label="End date">
+                        <button type="button" class="btn btn-outline-primary" id="btnRepDates">Search</button>
                     </div>
+                    <div class="field-error" data-error-for="repDates"></div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card dashboard-card">
-                    <div class="card-body">
-                        <h5>Confirmed Bookings</h5>
-                        <h2 id="confirmedBookings">0</h2>
+                <div class="col-md-6 col-lg-3">
+                    <label class="form-label fw-semibold" for="repMinCapacity">Minimum capacity</label>
+                    <div class="input-group">
+                        <input type="text" inputmode="numeric" class="form-control" id="repMinCapacity"
+                               placeholder="e.g. 200" autocomplete="off">
+                        <button type="button" class="btn btn-outline-primary" id="btnRepCapacity">Search</button>
                     </div>
+                    <div class="field-error" data-error-for="repMinCapacity"></div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card dashboard-card">
-                    <div class="card-body">
-                        <h5>Pending Bookings</h5>
-                        <h2 id="pendingBookings">0</h2>
+                <div class="col-md-6 col-lg-4">
+                    <label class="form-label fw-semibold" for="repStatus">Booking status</label>
+                    <div class="input-group">
+                        <select class="form-select" id="repStatus">
+                            <option value="">-- Select status --</option>
+                            <option value="CONFIRMED">CONFIRMED</option>
+                            <option value="PENDING">PENDING</option>
+                            <option value="CANCELLED">CANCELLED</option>
+                        </select>
+                        <button type="button" class="btn btn-outline-primary" id="btnRepStatus">Search</button>
+                        <button type="button" class="btn btn-outline-secondary" id="btnRepClear">Show all</button>
                     </div>
+                    <div class="field-error" data-error-for="repStatus"></div>
                 </div>
-            </div>
 
+            </div>
         </div>
+    </section>
 
-        <!-- Booking Form -->
-        <div class="card mb-4">
+    <!-- Bookings table -->
+    <section class="card shadow-sm" aria-labelledby="listHeading">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h2 class="h6 mb-0" id="listHeading"><i class="bi bi-calendar-heart me-2"></i>Bookings</h2>
+            <span class="text-muted small" id="viewLabel">Showing all bookings</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Customer</th>
+                    <th>Hall</th>
+                    <th>Event date</th>
+                    <th class="text-end">Capacity</th>
+                    <th class="text-end">Rent</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody id="bookingRows">
+                <tr><td colspan="9" class="text-center text-muted py-4">Loading bookings&hellip;</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
 
-            <div class="card-header bg-primary text-white">
-                <h5 id="formTitle">Add New Booking</h5>
-            </div>
+<!-- Add / edit modal. "novalidate" switches OFF the browser's own HTML validation: app.js validates instead. -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <form id="bookingForm" novalidate autocomplete="off">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="bookingModalTitle">New Booking</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
 
-            <div class="card-body">
-
-                <form id="bookingForm">
-
+                    <div id="formAlert" class="alert alert-danger d-none" role="alert"></div>
                     <input type="hidden" id="bookingId">
 
-                    <div class="row">
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Customer Name</label>
-                            <input type="text" id="customerName"
-                                   class="form-control" required>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="customerName">Customer name</label>
+                            <input type="text" class="form-control" id="customerName" placeholder="e.g. Asha Rao">
+                            <div class="field-error" data-error-for="customerName"></div>
                         </div>
 
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Hall Name</label>
-                            <input type="text" id="hallName"
-                                   class="form-control" required>
+                        <div class="col-md-6">
+                            <label class="form-label" for="eventDate">Event date</label>
+                            <input type="date" class="form-control" id="eventDate">
+                            <div class="field-error" data-error-for="eventDate"></div>
                         </div>
 
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Event Date</label>
-                            <input type="date" id="eventDate"
-                                   class="form-control" required>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Hall Capacity</label>
-                            <input type="number" id="hallCapacity"
-                                   class="form-control" min="51" required>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Rent Amount</label>
-                            <input type="number" id="rentAmount"
-                                   class="form-control" min="0.01"
-                                   step="0.01" required>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Booking Status</label>
-
-                            <select id="bookingStatus"
-                                    class="form-select" required>
-
-                                <option value="PENDING">Pending</option>
-                                <option value="CONFIRMED">Confirmed</option>
-                                <option value="CANCELLED">Cancelled</option>
-
+                        <div class="col-md-6">
+                            <label class="form-label" for="hallName">Marriage hall</label>
+                            <select class="form-select" id="hallName">
+                                <option value="">-- Select a hall --</option>
                             </select>
+                            <div class="field-error" data-error-for="hallName"></div>
                         </div>
 
+                        <div class="col-md-6">
+                            <label class="form-label" for="bookingStatus">Booking status</label>
+                            <select class="form-select" id="bookingStatus">
+                                <option value="">-- Select status --</option>
+                                <option value="CONFIRMED">CONFIRMED</option>
+                                <option value="PENDING">PENDING</option>
+                                <option value="CANCELLED">CANCELLED</option>
+                            </select>
+                            <div class="field-error" data-error-for="bookingStatus"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="hallCapacity">Hall capacity (guests)</label>
+                            <input type="text" class="form-control auto-field" id="hallCapacity" readonly tabindex="-1"
+                                   placeholder="Filled automatically">
+                            <div class="field-error" data-error-for="hallCapacity"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="rentAmount">Rent amount</label>
+                            <input type="text" class="form-control auto-field" id="rentAmount" readonly tabindex="-1"
+                                   placeholder="Filled automatically">
+                            <div class="field-error" data-error-for="rentAmount"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <span class="form-label d-block" id="paymentLabel">Payment option</span>
+                            <div id="paymentType" class="payment-options" role="radiogroup" aria-labelledby="paymentLabel">
+                                <input type="radio" class="btn-check" name="paymentType" id="payFull" value="FULL">
+                                <label class="btn btn-outline-primary" for="payFull">
+                                    <i class="bi bi-cash-stack me-1"></i>Full payment
+                                </label>
+
+                                <input type="radio" class="btn-check" name="paymentType" id="payAdvance" value="ADVANCE">
+                                <label class="btn btn-outline-primary" for="payAdvance">
+                                    <i class="bi bi-cash me-1"></i>Advance only (<span id="advancePercentLabel">25</span>%)
+                                </label>
+                            </div>
+                            <div class="field-error" data-error-for="paymentType"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="payment-summary" aria-live="polite">
+                                <div><span>Total rent</span><strong id="sumRent">&mdash;</strong></div>
+                                <div><span>Payable now</span><strong id="sumPayNow" class="text-success">&mdash;</strong></div>
+                                <div><span>Balance due</span><strong id="sumBalance" class="text-danger">&mdash;</strong></div>
+                            </div>
+                        </div>
                     </div>
-
-                    <button type="submit" class="btn btn-success">
-                        Save Booking
-                    </button>
-
-                    <button type="reset" class="btn btn-secondary">
-                        Clear
-                    </button>
-
-                </form>
-
-            </div>
-        </div>
-
-        <!-- Reports and Filters Section -->
-        <div class="card mb-4">
-
-            <div class="card-header bg-success text-white">
-                <h5>Booking Reports and Filters</h5>
-            </div>
-
-            <div class="card-body">
-
-                <div class="row">
-
-                    <!-- Search by Date -->
-                    <div class="col-md-4 mb-3">
-
-                        <h6>Search by Event Date</h6>
-
-                        <label class="form-label">Start Date</label>
-                        <input type="date" id="startDate"
-                               class="form-control mb-2">
-
-                        <label class="form-label">End Date</label>
-                        <input type="date" id="endDate"
-                               class="form-control mb-2">
-
-                        <button type="button"
-                                class="btn btn-primary"
-                                onclick="searchByDate()">
-                            Search by Date
-                        </button>
-
-                    </div>
-
-                    <!-- Search by Capacity -->
-                    <div class="col-md-4 mb-3">
-
-                        <h6>Search by Hall Capacity</h6>
-
-                        <label class="form-label">Minimum Capacity</label>
-
-                        <input type="number" id="minCapacity"
-                               class="form-control mb-2"
-                               min="51"
-                               placeholder="Enter minimum capacity">
-
-                        <button type="button"
-                                class="btn btn-primary"
-                                onclick="searchByCapacity()">
-                            Search by Capacity
-                        </button>
-
-                    </div>
-
-                    <!-- Search by Status -->
-                    <div class="col-md-4 mb-3">
-
-                        <h6>Search by Booking Status</h6>
-
-                        <label class="form-label">Select Status</label>
-
-                        <select id="reportStatus"
-                                class="form-select mb-2">
-
-                            <option value="CONFIRMED">Confirmed</option>
-                            <option value="PENDING">Pending</option>
-                            <option value="CANCELLED">Cancelled</option>
-
-                        </select>
-
-                        <button type="button"
-                                class="btn btn-primary"
-                                onclick="searchByStatus()">
-                            Search by Status
-                        </button>
-
-                    </div>
-
                 </div>
-
-                <hr>
-
-                <!-- Show All Bookings -->
-                <button type="button"
-                        class="btn btn-secondary"
-                        onclick="loadBookings()">
-                    Show All Bookings
-                </button>
-
-            </div>
-        </div>
-
-        <!-- Booking Table -->
-        <div class="card mb-4">
-
-            <div class="card-header bg-dark text-white">
-                <h5>All Marriage Hall Bookings</h5>
-            </div>
-
-            <div class="card-body">
-
-                <div class="table-responsive">
-
-                    <table class="table table-bordered table-striped">
-
-                        <thead class="table-dark">
-                            <tr>
-                                <th>ID</th>
-                                <th>Customer</th>
-                                <th>Hall</th>
-                                <th>Event Date</th>
-                                <th>Capacity</th>
-                                <th>Rent</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="bookingTableBody">
-                        </tbody>
-
-                    </table>
-
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" id="btnSave">
+                        <i class="bi bi-check2-circle me-1"></i>Save booking
+                    </button>
                 </div>
-
-            </div>
+            </form>
         </div>
-
     </div>
+</div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
+<!-- Cancel (delete) confirmation modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="deleteModalTitle">Cancel booking?</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="deleteModalBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep booking</button>
+                <button type="button" class="btn btn-danger" id="btnConfirmDelete">Yes, cancel it</button>
+            </div>
+        </div>
+    </div>
+</div>
 
-    <!-- Custom JavaScript -->
-    <script src="js/app.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
