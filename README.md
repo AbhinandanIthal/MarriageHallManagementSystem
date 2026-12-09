@@ -94,20 +94,11 @@ Deployed Website: <paste your Railway / Render URL here>
 <img width="1906" height="976" alt="image" src="https://github.com/user-attachments/assets/12ce49c8-2a6c-47ce-b386-1719cb452b35" />
 
 
-### Validation Messages
-![Validation](screenshots/validation.png)
+### edit
+<img width="1917" height="957" alt="image" src="https://github.com/user-attachments/assets/259013f0-1d96-49e1-9e84-0acff170cc86" />
 
-### Booking Records
-![Booking Records](screenshots/booking-records.png)
+
 
 ### Booking Reports
-![Booking Reports](screenshots/booking-reports.png)
+<img width="1906" height="782" alt="image" src="https://github.com/user-attachments/assets/69efaa8f-e42f-49df-b50e-5f0cc7f51c2a" />
 
-### Database (MySQL Workbench)
-![Database](screenshots/database.png)
-
-## Author
-- **Name:** <your full name>
-- **USN:** <your USN>
-- **Semester & Section:** <your semester and section>
-- **Institution:** Alva's Institute of Engineering and Technology, Mijar, Moodbidri
