@@ -91,7 +91,8 @@ Deployed Website: <paste your Railway / Render URL here>
 <img width="1751" height="971" alt="Screenshot 2026-12-09 093152" src="https://github.com/user-attachments/assets/d3774603-9136-4415-bd24-7a877c59abb2" />
 
 ### Add Booking Form (hall dropdown, automatic rent, payment option)
-![Add Booking](screenshots/add-booking.png)
+<img width="1906" height="976" alt="image" src="https://github.com/user-attachments/assets/12ce49c8-2a6c-47ce-b386-1719cb452b35" />
+
 
 ### Validation Messages
 ![Validation](screenshots/validation.png)
